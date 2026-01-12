@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Somyaa 🤍</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; overflow: hidden; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+
+    body {
+      background: radial-gradient(circle at top, #1b1f3b, #0f1020 60%);
+      color: #f5f6ff;
+    }
+
+    /* ---------- SCENES ---------- */
+    .scene {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 2s ease;
+    }
+
+    .scene.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(16px);
+      padding: 52px 60px;
+      border-radius: 32px;
+      max-width: 780px;
+      text-align: center;
+      box-shadow: 0 35px 90px rgba(0,0,0,0.55);
+      animation: fadeUp 2s ease;
+    }
+
+    h1 {
+      font-size: 2.7rem;
+      margin-bottom: 20px;
+      font-weight: 500;
+      letter-spacing: 0.6px;
+    }
+
+    p {
+      font-size: 1.2rem;
+      line-height: 1.9;
+      margin-bottom: 28px;
+      opacity: 0.96;
+      min-height: 3.8em;
+    }
+
+    /* ---------- TYPEWRITER ---------- */
+    .typewriter::after {
+      content: '|';
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      0%, 50%, 100% { opacity: 1; }
+      25%, 75% { opacity: 0; }
+    }
+
+    /* ---------- BUTTONS ---------- */
+    .btn {
+      padding: 14px 34px;
+      border-radius: 999px;
+      border: none;
+      font-size: 1rem;
+      cursor: pointer;
+      margin: 10px;
+      transition: transform .3s ease, box-shadow .3s ease, background .3s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ff7aa2, #ffc1d4);
+      color: #2a0f1b;
+      box-shadow: 0 16px 40px rgba(255, 122, 162, 0.45);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.18);
+      color: #fff;
+    }
+
+    .btn:hover {
+      transform: translateY(-4px) scale(1.03);
+      box-shadow: 0 22px 55px rgba(0,0,0,0.6);
+    }
+
+    .choice {
+      display: flex;
+      justify-content: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    /* ---------- BACKGROUND EFFECTS ---------- */
+    .background {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: twinkle 4s infinite ease-in-out;
+    }
+
+    .glow {
+      position: absolute;
+      width: 450px;
+      height: 450px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,182,193,0.35), transparent 65%);
+      animation: drift 26s infinite alternate ease-in-out;
+    }
+
+    .petal {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      background: rgba(255,192,203,0.85);
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(45deg);
+      opacity: 0.8;
+      animation: fall linear infinite;
+    }
+
+    /* ---------- ANIMATIONS ---------- */
+    @keyframes twinkle {
+      0%,100% { opacity: 0.3; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes drift {
+      from { transform: translate(-80px, -60px); }
+      to   { transform: translate(100px, 80px); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(50px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fall {
+      from { transform: translateY(-10vh) rotate(0deg); }
+      to { transform: translateY(110vh) rotate(360deg); }
+    }
+
+    .footer-note {
+      position: absolute;
+      bottom: 18px;
+      width: 100%;
+      text-align: center;
+      font-size: 0.85rem;
+      opacity: 0.6;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BACKGROUND -->
+  <div class="background" id="bg">
+    <div class="glow" style="top:8%; left:6%"></div>
+    <div class="glow" style="bottom:8%; right:8%"></div>
+    <div class="star" style="top:20%; left:30%"></div>
+    <div class="star" style="top:35%; left:60%"></div>
+    <div class="star" style="top:70%; left:40%"></div>
+    <div class="star" style="top:55%; left:80%"></div>
+  </div>
+
+  <!-- MUSIC -->
+  <audio id="bgMusic" loop>
+    <source src="soft-music.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- SCENES -->
+  <div class="scene active"><div class="card"><h1>Somyaa 🌙</h1><p class="type" data-text="Tonight, I wanted to speak to you quietly — without hurry, without noise — the way meaningful things are meant to be said."></p><button class="btn btn-primary" onclick="nextScene()">Continue</button></div></div>
+
+  <div class="scene"><div class="card"><p class="type" data-text="You carry a warmth that doesn’t try to impress. It simply exists — sincere, steady, and real."></p><button class="btn btn-primary" onclick="nextScene()">Next</button></div></div>
+
+  <div class="scene"><div class="card"><p class="type" data-text="With you, simple moments feel lighter. Conversations find their way on their own, and even silence feels comfortable."></p><button class="btn btn-primary" onclick="nextScene()">Next</button></div></div>
+
+  <div class="scene"><div class="card"><p class="type" data-text="Somewhere along the way, admiration softened into something deeper — not suddenly, but slowly and gently."></p><button class="btn btn-primary" onclick="nextScene()">Next</button></div></div>
+
+  <div class="scene"><div class="card"><p class="type" data-text="No rush. No expectations. Just a feeling that stayed — quietly, consistently."></p><button class="btn btn-primary" onclick="nextScene()">Next</button></div></div>
+
+  <div class="scene"><div class="card"><p class="type" data-text="I respect you — your heart, your pace, and the space you choose to hold around yourself."></p><button class="btn btn-primary" onclick="nextScene()">Next</button></div></div>
+
+  <div class="scene"><div class="card"><p class="type" data-text="No matter what you choose, that respect will remain — unchanged."></p><button class="btn btn-primary" onclick="nextScene()">Next</button></div></div>
+
+  <div class="scene"><div class="card"><p class="type" data-text="So, with honesty and a calm heart, I want to ask you something — simply and sincerely."></p><button class="btn btn-primary" onclick="nextScene()">Next</button></div></div>
+
+  <div class="scene"><div class="card"><h1>Somyaa 🤍</h1><p class="type" data-text="Would you like to explore the possibility of something more than friendship — slowly, and only at a pace that feels right to you?"></p><div class="choice"><button class="btn btn-primary" onclick="yesScene()">Yes</button><button class="btn btn-secondary" onclick="noScene()">No</button></div></div></div>
+
+  <div class="scene"><div class="card"><h1>🌷 Thank You, Somyaa</h1><p class="type" data-text="Your yes would mean trust. I promise patience, honesty, and to walk beside you — never ahead of you, never rushing what matters."></p><p class="type" data-text="— Dikshan"></p></div></div>
+
+  <div class="scene"><div class="card"><h1>🤍 Thank You for Being Honest</h1><p class="type" data-text="I respect your answer completely. Your comfort and peace matter more than any outcome — always."></p><p class="type" data-text="— Dikshan"></p></div></div>
+
+  <div class="footer-note">Best experienced in full screen • Headphones recommended</div>
+
+  <script>
+    const scenes = document.querySelectorAll('.scene');
+    let index = 0;
+
+    function typeText(el, text) {
+      el.classList.add('typewriter');
+      el.textContent = '';
+      let i = 0;
+      const speed = 40;
+      const timer = setInterval(() => {
+        el.textContent += text.charAt(i);
+        i++;
+        if (i >= text.length) clearInterval(timer);
+      }, speed);
+    }
+
+    function startTyping(scene) {
+      const el = scene.querySelector('.type');
+      if (el) typeText(el, el.dataset.text);
+    }
+
+    function nextScene() {
+      if (index < scenes.length - 3) {
+        scenes[index].classList.remove('active');
+        index++;
+        scenes[index].classList.add('active');
+        startTyping(scenes[index]);
+        document.getElementById('bgMusic').play().catch(() => {});
+      }
+    }
+
+    function yesScene() {
+      scenes[index].classList.remove('active');
+      index = scenes.length - 2;
+      scenes[index].classList.add('active');
+      startTyping(scenes[index]);
+    }
+
+    function noScene() {
+      scenes[index].classList.remove('active');
+      index = scenes.length - 1;
+      scenes[index].classList.add('active');
+      startTyping(scenes[index]);
+    }
+
+    startTyping(scenes[0]);
+
+    // Falling petals
+    const bg = document.getElementById('bg');
+    for (let i = 0; i < 18; i++) {
+      const p = document.createElement('div');
+      p.className = 'petal';
+      p.style.left = Math.random() * 100 + '%';
+      p.style.animationDuration = 10 + Math.random() * 10 + 's';
+      p.style.animationDelay = Math.random() * 10 + 's';
+      bg.appendChild(p);
+    }
+  </script>
+
+</body>
+</html>
